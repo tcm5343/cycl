@@ -20,11 +20,14 @@ jobs:
     concurrency:
       group: aws-e2e  # shared with bootstrap-e2e.yml, which changes the infra these tests read
       cancel-in-progress: false
+      queue: max  # by default only one job can be pending, so a pull request could cancel a release's pending job
     permissions:
       id-token: write  # configure-aws-credentials
       contents: read   # checkout
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+        with:
+          persist-credentials: false
 
       - name: install uv
         uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2  # v10.3.3
