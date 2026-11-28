@@ -19,6 +19,7 @@ jobs:
     concurrency:
       group: aws-e2e  # shared with e2e.yml: building redeploys without the cycle first, which would fail running tests
       cancel-in-progress: false
+      queue: max
     permissions:
       id-token: write # configure-aws-credentials
       contents: read  # checkout

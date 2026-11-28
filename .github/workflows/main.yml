@@ -156,6 +156,7 @@ jobs:
       artifact-id: ${{ needs.build-dist.outputs.artifact-id }}
 
   deploy-docs:
+    # waits for the release tag, which the docs version is derived from; it tags the commit docs.yml checks out
     needs: [create-release]
     if: ${{ github.event_name == 'push' }}
     permissions:
@@ -163,8 +164,6 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/docs.yml
-    with:
-      ref: ${{ needs.create-release.outputs.tag }}
 
   deploy-pypi-test:
     needs: [build-dist]

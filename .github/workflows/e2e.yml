@@ -20,6 +20,7 @@ jobs:
     concurrency:
       group: aws-e2e  # shared with bootstrap-e2e.yml, which changes the infra these tests read
       cancel-in-progress: false
+      queue: max  # by default only one job can be pending, so a pull request could cancel a release's pending job
     permissions:
       id-token: write  # configure-aws-credentials
       contents: read   # checkout

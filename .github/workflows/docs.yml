@@ -9,10 +9,6 @@ on:
   workflow_dispatch:
   workflow_call:
     inputs:
-      ref:
-        description: 'Git ref (e.g. a release tag) to build the docs from'
-        type: string
-        default: ''
       build-only:
         description: 'Only check that the docs build (main.yml runs this on every pull request), without deploying'
         type: boolean
@@ -26,7 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
-          ref: ${{ inputs.ref }}
           fetch-depth: 0  # version is derived from git tags
           persist-credentials: false
 
