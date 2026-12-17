@@ -33,7 +33,7 @@ jobs:
             target: validate
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           persist-credentials: false
 
@@ -73,7 +73,7 @@ jobs:
     permissions:
       contents: write  # needed for tag creation
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: '0'  # fetches tags
           # credentials are kept (unlike the other checkouts): github-tag-action pushes the tag with git
@@ -120,7 +120,7 @@ jobs:
     outputs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           fetch-depth: 0  # version is derived from git tags
           ref: ${{ needs.create-release.outputs.tag }}  # empty on pull requests, so the default ref is used
@@ -176,7 +176,7 @@ jobs:
       id-token: write   # needed for publishing to PyPI
       contents: read
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           sparse-checkout: pyproject.toml  # setup-uv reads the uv version from it (version-file)
           sparse-checkout-cone-mode: false
@@ -209,7 +209,7 @@ jobs:
       id-token: write   # needed for publishing to PyPI
       contents: read
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
           sparse-checkout: pyproject.toml  # setup-uv reads the uv version from it (version-file)
           sparse-checkout-cone-mode: false
