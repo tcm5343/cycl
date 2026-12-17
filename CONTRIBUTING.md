@@ -48,8 +48,32 @@ Update the docs alongside any user-facing change:
 
 ## End-to-end tests
 
-The e2e tests run `cycl` against real stacks in AWS: an acyclic set in `us-east-1` and a cyclic set in `us-west-2`.
-They need AWS credentials and an account bootstrapped for CDK, so they are optional for contributors. CI runs them
+The e2e tests run `cycl` against deployed stacks: an acyclic set in `us-east-1` and a cyclic set in `us-west-2`.
+You can run them locally against an emulator, or in a real AWS account.
+
+### Against AWS Emulator
+
+```bash
+make run-e2e-emulator
+```
+
+This builds an [AWS Emulator](https://github.com/aws/aws-emulator) image, starts a container, deploys the stacks into
+it, runs `e2e/tests/` against `cycl` from this source tree, and removes the container. No AWS account or credentials are
+needed, and any `AWS_*` variables in your shell are ignored. It requires:
+
+- Linux on x86_64, with Docker
+- Node.js with `npx` (which fetches the latest AWS CDK CLI, so a global install isn't used), `uv` and `curl`
+- port 9297 to be free
+
+The emulator version is pinned in `e2e/emulator/Dockerfile`, with its telemetry turned off. CI runs this on every pull
+request, including those from forks.
+
+An emulator is not AWS: it doesn't evaluate IAM policies, and its behavior can differ from CloudFormation's (see the
+comment on `--method=direct` in `do/run-e2e-emulator.sh`). The tests against real AWS remain the release gate.
+
+### Against AWS
+
+These need AWS credentials and an account bootstrapped for CDK, so they are optional for contributors. CI runs them
 against a wheel built from each pull request opened from a branch of this repository (not forks), and against every
 release before it is published to PyPI. Both need a maintainer to approve the `aws` environment.
 
