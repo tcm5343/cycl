@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 .SHELLFLAGS = -ec
-.PHONY: help clean lock install format test test-lower test-upper validate build-docs serve-docs build-e2e-infra destroy-e2e-infra run-e2e deploy
+.PHONY: help clean lock install format test test-lower test-upper validate build-docs serve-docs build-e2e-infra destroy-e2e-infra run-e2e run-e2e-emulator deploy
 
 export CDK_DISABLE_CLI_TELEMETRY = true
 export UV_NO_PROGRESS = true
@@ -58,6 +58,9 @@ destroy-e2e-infra: install ## tear down the e2e testing infra in AWS
 CYCL_SPEC ?= .
 run-e2e: ## run the e2e tests against the infra deployed by build-e2e-infra (needs AWS credentials, see CYCL_SPEC)
 	uv run --isolated --locked --only-group e2e --with "$(CYCL_SPEC)" pytest ./e2e/tests/
+
+run-e2e-emulator: ## run the e2e tests against a local AWS Emulator (needs Docker and Node.js, no AWS account)
+	./do/run-e2e-emulator.sh
 
 deploy: ## run main.yml for the current branch, publishing a prerelease to Test PyPI and running e2e
 	gh workflow run main.yml --ref $(BRANCH_NAME)
